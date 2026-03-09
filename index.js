@@ -1,10 +1,13 @@
+//imports
 import express from "express"
 import mongoose from "mongoose"
 import dotenv from "dotenv"
 
 dotenv.config();
 
-const app = express();
+//App setup
+
+export const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
@@ -16,9 +19,16 @@ mongoose.connect(process.env.MONGO_URL)
   console.error("MongoDB connection error",err);
 });
 
-const noteSchema = new mongoose.Schema({
-  title: {},
-  content: {}
+//Schemas
+export const noteSchema = new mongoose.Schema({
+  title: {
+    type: String,
+    required: true
+},
+  content: {
+    type: String,
+    required: true
+  }
 });
 
 const Note= mongoose.model("Note", noteSchema, "Crud");
@@ -30,7 +40,7 @@ app.get("/notes", async (req, res) => {
   try{
     const notes = await Note.find({});
     console.log(notes);
-    res.status.apply(200).json(notes);
+    res.status(200).json(notes);
   } catch (err){
     res.status(500).json({error: "Failed to fetch notes"});
   }
@@ -110,6 +120,7 @@ app.delete("/notes/:id",async (req,res)=>{
     }
   
   });
+  
 
 
 app.listen(PORT, () => {
