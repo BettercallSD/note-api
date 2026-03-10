@@ -1,21 +1,3 @@
-# dependencies
-node_modules/
-
-# environment variables
+node_modules
 .env
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# build folders (if you add later)
-dist/
-build/
-
-# coverage (testing tools)
-coverage/
+signup
